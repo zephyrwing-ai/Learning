@@ -23,9 +23,18 @@ document.getElementById("new-post").addEventListener("submit", function(e){
     e.preventDefault()
     const postTitle = document.getElementById("post-title").value
     const postBody = document.getElementById("post-body").value
-    const data = {
+    const data = JSON.stringify({
         title: postTitle,
         body: postBody
+    })
+    const options = {
+        method: "post",
+        body: JSON.stringify(data),
+        Headers: {
+            "Content-Type": "application/json"
+        }
     }
-    console.log(data)
+    fetch("https://apis.scrimba.com/jsonplaceholder/posts", options)
+    .then(res => res.json)
+    .then(data => console.log(data))
 })
