@@ -3,4 +3,5 @@ fetch("https://apis.scrimba.com/unsplash/photos/random?orientation=landscape&que
 .then(data => {
 	console.log(data)
 	document.body.style.backgroundImage = `url(${data.urls.full})`
+    document.getElementById("author").textContent =`${data.user.name}`
 })
