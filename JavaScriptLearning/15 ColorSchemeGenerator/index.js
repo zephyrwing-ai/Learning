@@ -2,7 +2,7 @@ const getSchemeEl = document.getElementById("get-scheme")
 let inputEl = document.getElementById("seed-color")
 let modeEl = document.getElementById("color-mode")
 let colorListEl = document.getElementById("colorList")
-
+const toast = document.getElementById("toast");
 
 getSchemeEl.addEventListener("click", function() {
     const url = `https://www.thecolorapi.com/scheme?hex=${inputEl.value.slice(1)}&mode=${modeEl.value}&count=5`
@@ -41,6 +41,15 @@ colorListEl.addEventListener("click", function(event) {
     const hexValue = target.dataset.hex;
 
     navigator.clipboard.writeText(hexValue)
-        .then(() => console.log("Copied:", hexValue))
+        .then(() => {
+            console.log("Copy Succeed!")
+            toast.textContent = `Copied ${hexValue}`
+            toast.classList.add("show");
+
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 1500);
+        })
         .catch(error => console.log("Copy failed:", error));
-});
+})
+        
