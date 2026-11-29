@@ -3,16 +3,19 @@
         <link rel="stylesheet" href="index.css">
     </head>
     <body>
-        <input type="color" id="seed-color">
+        <div id="title">
+            <input type="color" id="seed-color">
 
-        <select id="color-mode">
-            <option value="monochrome">Monochrome</option>
-            <option value="analogic">Analogic</option>
-            <option value="complement">Complement</option>
-            <option value="triad">Triad</option>
-        </select>
+            <select id="color-mode">
+                <option value="monochrome">Monochrome</option>
+                <option value="analogic">Analogic</option>
+                <option value="complement">Complement</option>
+                <option value="triad">Triad</option>
+            </select>
 
-        <button id="get-scheme">Get color scheme</button>
+            <button id="get-scheme">Get color scheme</button>
+        </div>
+        <div id="colorList"></div>
         
         <script src="index.js"></script>
     </body>

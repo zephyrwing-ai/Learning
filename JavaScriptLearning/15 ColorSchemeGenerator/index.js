@@ -1,6 +1,7 @@
 const getSchemeEl = document.getElementById("get-scheme")
 let inputEl = document.getElementById("seed-color")
 let modeEl = document.getElementById("color-mode")
+let colorListEl = document.getElementById("colorList")
 
 getSchemeEl.addEventListener("click", function() {
     const url = `https://www.thecolorapi.com/scheme?hex=${inputEl.value.slice(1)}&mode=${modeEl.value}&count=5`
@@ -15,7 +16,7 @@ getSchemeEl.addEventListener("click", function() {
             for (let color of data.colors){
                 html += `
                         <div class="color-list">
-                            <div class="colorDisplay"></div>
+                            <div class="colorDisplay" style="background-color: ${color.hex.value}"></div>
                             <p class="colorValue">${color.hex.value}</p>
                         </div>
                         `
