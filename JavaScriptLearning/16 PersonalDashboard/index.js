@@ -24,3 +24,7 @@ fetch("https://api.coingecko.com/api/v3/coins/dogecoin")
             `
     })
     .catch(err => console.error(err))
+
+const data = new Date()
+
+data.toLocaleDateString("en-us", {timeStyle: "short"})
