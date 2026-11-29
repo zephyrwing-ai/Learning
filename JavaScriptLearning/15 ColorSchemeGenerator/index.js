@@ -1,0 +1,16 @@
+const getSchemeEl = document.getElementById("get-scheme")
+let inputEl = document.getElementById("seed-color")
+let modeEl = document.getElementById("color-mode")
+
+getSchemeEl.addEventListener("click", function() {
+    const url = `https://www.thecolorapi.com/scheme?hex=${inputEl.value.slice(1)}&mode=${modeEl.value}&count=5`
+    
+    console.log(url)
+
+    fetch(url)
+    .then(res => res.json())
+    .then(data => console.log(data))
+    .catch(error => {
+            console.log("Error:", error)
+        })
+})
