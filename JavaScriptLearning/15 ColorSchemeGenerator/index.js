@@ -8,8 +8,20 @@ getSchemeEl.addEventListener("click", function() {
     console.log(url)
 
     fetch(url)
-    .then(res => res.json())
-    .then(data => console.log(data))
+        .then(res => res.json())
+        .then(data => {
+            console.log(data.colors)
+            let html = ""
+            for (let color of data.colors){
+                html += `
+                        <div class="color-list">
+                            <div class="colorDisplay"></div>
+                            <p class="colorValue">${color.hex.value}</p>
+                        </div>
+                        `
+            }
+            colorListEl.innerHTML = html
+        })
     .catch(error => {
             console.log("Error:", error)
         })
