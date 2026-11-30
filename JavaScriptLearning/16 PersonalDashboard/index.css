@@ -53,8 +53,23 @@ div#weather {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+div#weather > img {
+    width: 70px;
+    
 }
 
 p#weather-name {
+    margin-top: -35px;
+    margin-right: 10px;
     width: 100%;
+    text-align: right;
+}
+
+p#weather-temp {
+    margin: 0;
+    font-size: 1.7em;
+    margin-left: -10px;
 }
