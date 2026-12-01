@@ -10,6 +10,10 @@ const server = http.createServer(async (req, res) => {
         res.setHeader("content-type", "application/json")
         res.statusCode = 200
         res.end(JSON.stringify(destinations))
+    }else {
+        res.statusCode = 404
+        res.setHeader("content-type", "application/json")
+        res.end(JSON.stringify({error: "not found", message: "The requested route does not exist"}))
     }
 })
 console.log("Hello Node!")
