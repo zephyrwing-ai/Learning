@@ -1,11 +1,13 @@
 import http from 'node:http'
+import { getDataFromDB } from './database/db.js'
+
 const PORT = 8000
 
 const server = http.createServer((req, res) => {
     
-
+    const destinations = await getDataFromDB()
     if(req.url === '/api' && req.method === 'GET'){
-        res.end("Hello from the server!", 'utf-8', console.log('response end'))
+        res.end(JSON.stringify(destinations))
     }
 })
 console.log("Hello Node!")
