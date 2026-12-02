@@ -12,9 +12,15 @@ const server = http.createServer(async (req, res) => {
     }else if (req.url.startsWith('/api/continent') && req.method === 'GET'){
         const continent = req.url.split('/').pop()
         const result = destinations.filter(destination => {
-            destination.continent.toLowerCase() === continent.toLowerCase()
+            return destination.continent.toLowerCase() === continent.toLowerCase()
         })
         sendJSONResponse(res, 200, result)
+    }else if (req.url.startsWith('/api/country') && req.method === 'GET'){
+        const country = req.url.split('/').pop()
+        const filteredData = destinations.filter((destination) => {
+            return destination.country.toLowerCase() === country.toLowerCase()
+        })
+        sendJSONResponse(res, 200, filteredData)
     }
     else {
         sendJSONResponse(res, 404, ({

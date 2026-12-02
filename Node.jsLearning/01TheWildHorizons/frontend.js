@@ -1,9 +1,12 @@
 /**** front end code****/
-const response = await fetch("https://example.org/post", {
-  method: "POST",
-  body: JSON.stringify({ username: "tom_1" }),
-  headers: {
-    "Content-Type": "application/json",
-  },
+document.getElementById('loadData').addEventListener('click', async () => {
+    const response = await fetch("http://localhost:8000/api", {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+    })
+    const data = await response.json()
+    document.getElementById('result').textContent = JSON.stringify(data, null, 2)
 })
 /**** ends *****/
