@@ -10,7 +10,8 @@ const server = http.createServer(async (req, res) => {
   const queryObj = Object.fromEntries(urlObj.searchParams)
 
   const destinations = await getDataFromDB()
-  if(urlObj.pathname === '/api' && req.method === 'GET'){
+  if (urlObj.pathname === '/api' && req.method === 'GET') {
+      let filteredData = getDataByQueryParams(destinations, queryObj)
       sendJSONResponse(res, 200, destinations)
   }else if (req.url.startsWith('/api/continent') && req.method === 'GET'){
       const continent = req.url.split('/').pop()
