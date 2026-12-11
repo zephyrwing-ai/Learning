@@ -1,5 +1,5 @@
 import http, { createServer } from 'node:http'
-import serveStatic from './utils/serveStatic.js'
+import {serveStatic} from './utils/serveStatic.js'
 import { sendResponse } from './utils/sendResponse.js'
 
 const PORT = 8000
