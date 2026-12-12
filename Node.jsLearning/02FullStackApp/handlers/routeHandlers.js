@@ -3,6 +3,7 @@ import { sendResponse } from "../utils/sendResponse.js";
 import { parseJSONBody } from "../utils/parseJSONBody.js";
 import { addNewSighting } from "../utils/addNewSighting.js";
 import {sanitizeInput} from "../utils/sanitizeInput.js"
+import {sightingEvents } from '../events/sightingEvents.js'
 
 
 export async function handleGet(res){
@@ -17,6 +18,7 @@ export async function handlePost(req, res) {
         const sanitizedBody = sanitizeInput(rawBody)
         await addNewSighting(sanitizedBody)
         sendResponse(res, 201, 'application/json', JSON.stringify(sanitizedBody))
+        sightingEvents.emit('sighting-added', sanitizedBody)
     }catch(err){
         sendResponse(res, 400, 'application/json', JSON.stringify({error:err}))
     }
