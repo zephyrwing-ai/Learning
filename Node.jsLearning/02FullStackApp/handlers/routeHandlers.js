@@ -8,3 +8,7 @@ export async function handleGet(res){
     const content = JSON.stringify(data)
     sendResponse(res, 200, 'application/json', content)
 }
+
+export function handlePost(req, res) {
+    console.log('POST request received')
+}
