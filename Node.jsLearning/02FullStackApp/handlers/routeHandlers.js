@@ -11,6 +11,11 @@ export async function handleGet(res){
 }
 
 export function handlePost(req, res) {
-    const rawBody = parseJSONBody(req)
-    console.log(rawBody)
+    try{
+        const rawBody = parseJSONBody(req)
+        sendResponse(res, 201, 'application/json', JSON.stringify(rawBody))
+    }catch(err){
+        sendResponse(res, 400, 'application/json', JSON.stringify({error:err}))
+    }
+    
 }
