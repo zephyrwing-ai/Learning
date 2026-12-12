@@ -1,16 +1,24 @@
 import path from 'node:path';
 import { sendResponse } from './sendResponse.js'
 import fs from 'node:fs/promises'
+import { getContentType } from './getContentType.js';
 
 
 export async function serveStatic (req, res, basepath) {
-    const filePath = path.join(basepath, 'public', 'index.html')
+    const publicDir = path.join(basepath, 'public')
+
+    const filePath = path.join(
+        publicDir, 
+        req.url === '/' ? 'index.html' : req.url)
+
+    const ext = path.extname(filePath)
+
+    const contentType = getContentType(ext)
     try {
         const content = await fs.readFile(filePath)
-        sendResponse(res, 200, 'text/html', content)
+        sendResponse(res, 200, contentType, content)
     }catch (err) {
         console.log(err)
     }
-    console.log(filePath)
 }
 
