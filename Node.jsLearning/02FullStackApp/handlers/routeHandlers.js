@@ -13,8 +13,9 @@ export async function handleGet(res){
 export async function handlePost(req, res) {
     try{
         const rawBody =await parseJSONBody(req)
-        await addNewSighting(rawBody)
-        sendResponse(res, 201, 'application/json', JSON.stringify(rawBody))
+        const sanitizedBody = sanitizeInput(rawBody)
+        await addNewSighting(sanitizedBody)
+        sendResponse(res, 201, 'application/json', JSON.stringify(sanitizedBody))
     }catch(err){
         sendResponse(res, 400, 'application/json', JSON.stringify({error:err}))
     }
