@@ -1,5 +1,6 @@
 import { getData } from "../utils/getData.js";
 import { sendResponse } from "../utils/sendResponse.js";
+import { parseJSONBody } from "../utils/parseJSONBody.js";
 
 
 
@@ -10,5 +11,6 @@ export async function handleGet(res){
 }
 
 export function handlePost(req, res) {
-    console.log('POST request received')
+    const rawBody = parseJSONBody(req)
+    console.log(rawBody)
 }
